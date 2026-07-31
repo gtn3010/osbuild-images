@@ -11,6 +11,7 @@ import (
 	"github.com/osbuild/image-builder/pkg/osbuild"
 	"github.com/osbuild/image-builder/pkg/platform"
 	"github.com/osbuild/image-builder/pkg/runner"
+	"github.com/osbuild/images/pkg/customizations/oscap"
 )
 
 type BootcDiskImage struct {
@@ -31,6 +32,9 @@ type BootcDiskImage struct {
 	// Customizations
 	OSCustomizations   manifest.OSCustomizations
 	DiskCustomizations manifest.DiskCustomizations
+
+	OpenSCAPRemediationConfig *oscap.RemediationConfig
+	SELinuxStatus             string
 }
 
 func NewBootcDiskImage(platform platform.Platform, filename string, container container.SourceSpec, buildContainer container.SourceSpec) *BootcDiskImage {
@@ -121,6 +125,8 @@ func (img *BootcDiskImage) InstantiateManifestFromContainers(m *manifest.Manifes
 	rawImage.PartitionTable = img.PartitionTable
 	rawImage.OSCustomizations = img.OSCustomizations
 	rawImage.DiskCustomizations = img.DiskCustomizations
+	rawImage.OpenSCAPRemediationConfig = img.OpenSCAPRemediationConfig
+	rawImage.SELinuxStatus = img.SELinuxStatus
 
 	for _, sp := range img.Partitions {
 		partPipelineName := PartitionPipelineName(sp.Name, "")
